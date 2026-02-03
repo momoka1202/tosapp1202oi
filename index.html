@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>世界の動物園ライブ</title>
+</head>
+<body>
+  <h1>🌍 世界の動物園ライブ 🌍</h1>
+
+  <label>動物を選択：</label>
+  <select id="animal">
+    <option value="">-- 選択してください --</option>
+    <option value="panda">🐼 パンダ</option>
+    <option value="lion">🦁 ライオン</option>
+    <option value="penguin">🐧 ペンギン</option>
+    <option value="giraffe">🦒 キリン</option>
+    <option value="elephant">🐘 ゾウ</option>
+    <option value="hippo">🦛 カバ</option>
+    <option value="koala">🐨 コアラ</option>
+    <option value="zebra">🦓 シマウマ</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="showLive()">見る！</button>
+
+  <br><br>
+
+  <iframe
+    id="video"
+    width="560"
+    height="315"
+    src=""
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+
+  <h2>📘 豆知識</h2>
+  <p id="info"></p>
+
+  <script>
+    const animals = {
+      panda: {
+        video: "https://www.youtube.com/embed/0V1V9YxG5KQ",
+        info: "パンダは1日の約10〜16時間を竹を食べて過ごします。"
+      },
+      lion: {
+        video: "https://www.youtube.com/embed/1La4QzGeaaQ",
+        info: "ライオンは1日のほとんどを寝て過ごし、狩りは主に夜行います。"
+      },
+      penguin: {
+        video: "https://www.youtube.com/embed/5qap5aO4i9A",
+        info: "ペンギンは飛べませんが、水中ではとても速く泳げます。"
+      },
+      giraffe: {
+        video: "https://www.youtube.com/embed/dQw4w9WgXcQ", // 例URL
+        info: "キリンは首が長く、木の高い葉っぱを食べます。"
+      },
+      elephant: {
+        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        info: "ゾウは知能が高く、鼻（鼻先）を器用に使います。"
+      },
+      hippo: {
+        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        info: "カバは水中で長時間呼吸せずに過ごせます。"
+      },
+      koala: {
+        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        info: "コアラはユーカリの葉を食べ、ほとんどの時間を寝て過ごします。"
+      },
+      zebra: {
+        video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        info: "シマウマの縞模様は個体ごとに異なり、識別に使われます。"
+      }
+    };
+
+    function showLive() {
+      const animal = document.getElementById("animal").value;
+
+      if (animal === "") {
+        alert("動物を選んでください");
+        return;
+      }
+
+      document.getElementById("video").src = animals[animal].video;
+      document.getElementById("info").textContent = animals[animal].info;
+    }
+  </script>
+</body>
+</html>
